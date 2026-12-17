@@ -1,0 +1,8 @@
+/target/
+/.sdk/
+/dist/
+/plugin/*.wasm
+.DS_Store
+*.key
+*.log
+__pycache__/

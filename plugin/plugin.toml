@@ -1,0 +1,47 @@
+id = "fidelee.convert-yml-and-properties"
+name = "Convert-YML-And-Properties"
+version = "1.0.2"
+description = "在项目树、文件标签或编辑器中右键转换 YAML 与 Java Properties。支持 Maven 占位符、嵌套配置、数组和 Spring Boot 多文档。"
+change-notes = "1.0.2 将 Properties 转 YAML 的默认缩进改为每级 2 个空格，可在插件设置中切换为 4 个空格。"
+authors = ["init_ly"]
+license = "Apache-2.0"
+categories = ["tools"]
+icon = "icon.svg"
+engines.openidea = "^1.23"
+wasm = "convert_yml_and_properties.wasm"
+activation = ["on-command:convert", "on-language:yaml", "on-language:properties"]
+
+[capabilities]
+required = ["project.read", "project.write"]
+
+[capabilities.reasons]
+"project.read" = "读取选定的配置文件并检查目标文件是否已存在。"
+"project.write" = "仅在执行转换时写入同一目录下的目标文件。"
+
+[[contributes.commands]]
+id = "convert"
+title = "转换 YAML ↔ Properties（保留原文件）"
+category = "Convert-YML-And-Properties"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "convert"
+when = "editorLangId == yaml || editorLangId == properties"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "convert"
+when = "!resourceIsDir && resourceSelectionCount == 1 && (resourceExtname == .yml || resourceExtname == .yaml || resourceExtname == .properties || resourceExtname == .YML || resourceExtname == .YAML || resourceExtname == .PROPERTIES)"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "convert"
+when = "!resourceIsDir && resourceSelectionCount == 1 && (resourceExtname == .yml || resourceExtname == .yaml || resourceExtname == .properties || resourceExtname == .YML || resourceExtname == .YAML || resourceExtname == .PROPERTIES)"
+
+[[contributes.providers]]
+kinds = ["code-actions"]
+languages = ["yaml", "properties"]
+
+[contributes.settings]
+title = "Convert-YML-And-Properties"
+schema = "settings.schema.json"

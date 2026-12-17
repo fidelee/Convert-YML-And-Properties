@@ -1,0 +1,11 @@
+server:
+  port: 8080
+  enabled: true
+  hosts:
+    - api.example.com
+    - backup.example.com
+spring:
+  application:
+    name: 配置示例
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost/demo}

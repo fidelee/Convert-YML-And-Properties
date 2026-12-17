@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" role="img" aria-labelledby="title desc">
+  <title id="title">从插件包文件安装并转换项目中的 YAML 文件</title>
+  <desc id="desc">操作示意。左图是插件管理菜单，右图是在项目树中右键单个 application.yml 后选择保留原文件的转换命令。</desc>
+  <defs>
+    <g id="file" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 0h11l6 6v16H0ZM11 0v6h6M4 11h9m-9 5h6"/>
+    </g>
+    <g id="folder" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M1 4h9l3 4h12v15H1ZM1 10h24"/>
+    </g>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21" fill="#e7eef9">
+    <rect width="550" height="290" rx="16" fill="#101929"/>
+    <rect x="568" width="632" height="290" rx="16" fill="#101929"/>
+    <g font-weight="600" font-size="23">
+      <text x="26" y="44" fill="#76e0cd">01<tspan dx="14" fill="#f0f5ff">设置 → 插件</tspan></text>
+      <text x="594" y="44" fill="#ffd581">02<tspan dx="14" fill="#f0f5ff">右键点击配置文件</tspan></text>
+    </g>
+    <path d="M0 66H550M568 66H1200" stroke="#33435b"/>
+    <text x="29" y="105" fill="#9bacc6">插件市场</text>
+    <rect x="135" y="76" width="95" height="39" rx="9" fill="#243754"/>
+    <text x="151" y="104">已安装</text>
+    <g transform="translate(264 96)" fill="none" stroke="#76e0cd" stroke-width="2.6">
+      <circle r="10.5"/><circle r="4" stroke-width="2"/>
+      <path d="M0-14V-11M0 11v3M-14 0h3m22 0h3M-10-10l2.6 2.6M10 10L7.4 7.4M-10 10l2.6-2.6M10-10L7.4-7.4" stroke-linecap="round"/>
+    </g>
+    <g fill="#1e2d44" stroke="#435570">
+      <rect x="79" y="126" width="394" height="138" rx="12"/>
+      <rect x="679" y="164" width="494" height="100" rx="12"/>
+    </g>
+    <text x="108" y="162" fill="#bfccdf">从磁盘安装插件…</text>
+    <rect x="90" y="176" width="372" height="43" rx="7" fill="#164b4d" stroke="#3da99c"/>
+    <text x="108" y="205" fill="#a2f6e7" font-weight="600">从插件包文件安装…</text>
+    <text x="108" y="248" fill="#bfccdf">插件仓库…</text>
+    <use href="#folder" x="602" y="80" color="#9bacc6"/>
+    <text x="640" y="103" fill="#bfccdf">resources</text>
+    <path d="M615 111v24h22" fill="none" stroke="#536985" stroke-width="2"/>
+    <rect x="644" y="116" width="249" height="39" rx="7" fill="#233b60"/>
+    <use href="#file" x="659" y="124" color="#76e0cd"/>
+    <text x="690" y="143">application.yml</text>
+    <text x="705" y="196" fill="#bfccdf">复制路径…</text>
+    <rect x="689" y="209" width="474" height="45" rx="7" fill="#51412b" stroke="#b29254"/>
+    <text x="706" y="239" fill="#ffe4aa" font-size="20" font-weight="600">转换 YAML ↔ Properties（保留原文件）</text>
+  </g>
+</svg>

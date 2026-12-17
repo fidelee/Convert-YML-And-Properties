@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="346" viewBox="0 0 1200 346" role="img" aria-labelledby="title desc">
+  <title id="title">application.yml ↔ application.properties</title>
+  <desc id="desc">The same server port, host list and active Spring profile as nested YAML and as flat Java Properties. The Maven placeholder stays intact.</desc>
+  <defs>
+    <linearGradient id="bar"><stop stop-color="#76e0cd"/><stop offset="1" stop-color="#ffd581"/></linearGradient>
+  </defs>
+  <rect width="1200" height="346" rx="16" fill="#101929"/>
+  <path fill="#1a273c" d="M0 16Q0 0 16 0H1184Q1200 0 1200 16V62H0Z"/>
+  <path stroke="#31445b" d="M0 62H1200M518 0V346"/>
+  <path stroke="#76e0cd" stroke-width="3" d="M24 61H261"/>
+  <path stroke="#ffd581" stroke-width="3" d="M553 61H858"/>
+  <g fill="#eef4ff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="500">
+    <text x="68" y="39">application.yml</text>
+    <text x="597" y="39">application.properties</text>
+  </g>
+  <g stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#76e0cd" d="M31 18h12l7 7v18H31ZM43 18v8h7m-14 5h9m-9 6h6"/>
+    <path stroke="#ffd581" d="M560 18h12l7 7v18h-19ZM572 18v8h7m-14 5h9m-9 6h6"/>
+    <path stroke="#263b53" d="M74 120V242M101 184V242M74 280V320M101 308V320"/>
+    <circle cx="518" cy="195" r="34" fill="#1a2a42" stroke="#394c66"/>
+    <path stroke="url(#bar)" stroke-width="3.5" d="M502 187h32l-8-8m8 24h-32l8 8"/>
+  </g>
+  <g font-family="SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" xml:space="preserve">
+    <g fill="#8396b1" font-size="18" text-anchor="end">
+      <text x="43" y="105">1<tspan x="43" dy="31">2</tspan><tspan x="43" dy="31">3</tspan><tspan x="43" dy="31">4</tspan><tspan x="43" dy="31">5</tspan><tspan x="43" dy="31">6</tspan><tspan x="43" dy="31">7</tspan><tspan x="43" dy="31">8</tspan></text>
+      <text x="592" y="105">1<tspan x="592" dy="31">2</tspan><tspan x="592" dy="31">3</tspan><tspan x="592" dy="31">4</tspan></text>
+    </g>
+    <g fill="#76e0cd">
+      <text x="73" y="105">server:</text>
+      <text x="100" y="136">port: <tspan fill="#cdb2ff">8080</tspan></text>
+      <text x="100" y="167">hosts:</text>
+      <text x="127" y="198" fill="#eef4ff">- api.example.com</text>
+      <text x="127" y="229" fill="#eef4ff">- backup.example.com</text>
+      <text x="73" y="260">spring:</text>
+      <text x="100" y="291">profiles:</text>
+      <text x="127" y="322">active: <tspan fill="#ffb58b">"@profiles.active@"</tspan></text>
+    </g>
+    <g fill="#ffd581">
+      <text x="617" y="105">server.port<tspan fill="#91a5c2">=</tspan><tspan fill="#cdb2ff">8080</tspan></text>
+      <text x="617" y="136">server.hosts[0]<tspan fill="#91a5c2">=</tspan><tspan fill="#eef4ff">api.example.com</tspan></text>
+      <text x="617" y="167">server.hosts[1]<tspan fill="#91a5c2">=</tspan><tspan fill="#eef4ff">backup.example.com</tspan></text>
+      <text x="617" y="198">spring.profiles.active<tspan fill="#91a5c2">=</tspan><tspan fill="#ffb58b">@profiles.active@</tspan></text>
+    </g>
+  </g>
+</svg>

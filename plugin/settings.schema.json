@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "extension": {
+      "title": "生成 YAML 的扩展名", "type": "string",
+      "enum": ["yml", "yaml"], "default": "yml"
+    },
+    "indent": {
+      "title": "YAML 缩进空格数", "type": "string",
+      "enum": ["2", "4"], "default": "2"
+    },
+    "infer": {
+      "title": "识别布尔值和数字", "type": "boolean", "default": true,
+      "description": "将 true、false 和标准十进制数字写为 YAML 标量。带前导零的编号保留为字符串。关闭后所有 Properties 值均按字符串处理。"
+    },
+    "indices": {
+      "title": "将点分数字识别为数组下标", "type": "boolean", "default": true,
+      "description": "例如 servers.0.host。关闭后数字段作为普通键名，servers[0].host 仍识别为数组。"
+    }
+  }
+}

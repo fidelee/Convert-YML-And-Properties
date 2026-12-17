@@ -1,0 +1,11 @@
+xxx: ${xxxxx.xxx}
+xxxx: 'xxx'
+profile: @profiles.active@
+port: ${PORT:8080}
+nested: ${endpoint:${server.host}:8080}
+service:
+  title: '中文配置 # 01'
+  id: '00123'
+  message: 'it''s ready: ok'
+  empty: ''
+  label: '${spring.application.name}-@project.version@'

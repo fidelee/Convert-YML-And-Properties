@@ -1,0 +1,26 @@
+server:
+  port: 8000
+  servlet:
+    context-path: /
+spring:
+  application:
+    name: demo-gateway
+  profiles:
+    active: "@profiles.active@"
+---
+spring:
+  cloud:
+    nacos:
+      server-addr: "@nacos.server@"
+      username: "@nacos.username@"
+      password: "@nacos.password@"
+      discovery:
+        group: "@nacos.discovery.group@"
+        namespace: "@profiles.namespace@"
+      config:
+        group: "@nacos.config.group@"
+        namespace: "@profiles.namespace@"
+  config:
+    import:
+      - optional:nacos:common.yaml
+      - optional:nacos:${spring.application.name}.yaml
