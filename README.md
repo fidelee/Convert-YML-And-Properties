@@ -20,7 +20,7 @@
 
 ## 安装与使用
 
-1. **获取安装包**。在 [GitHub Releases](https://github.com/fidelee/Convert-YML-And-Properties/releases/latest) 的 **Assets** 中选择以 `.oiplugin` 结尾的文件。也可以直接下载 [1.0.2 签名安装包](https://github.com/fidelee/Convert-YML-And-Properties/releases/download/v1.0.2/fidelee.convert-yml-and-properties-1.0.2.oiplugin)。
+1. **获取安装包**。在 [GitHub Releases](https://github.com/fidelee/Convert-YML-And-Properties/releases/latest) 的 **Assets** 中选择以 `.oiplugin` 结尾的文件。
 2. **安装插件**。进入 OpenIDEA 的 **设置 → 插件**，点击齿轮，选择 **从插件包文件安装…**。核对名称 **Convert-YML-And-Properties**、作者 `init_ly` 和插件 ID `fidelee.convert-yml-and-properties`。GitHub Release 安装包由发布者 `fidelee` 签名。
 3. **试转一个文件**。在项目树中右键点击 [application.yml](examples/yaml/application.yml)，选择 **转换 YAML ↔ Properties（保留原文件）**。插件会在同一目录生成并打开 `application.properties`。若想试反方向，可使用另一个目录里的 [application.properties](examples/properties/application.properties)。
 
@@ -103,7 +103,7 @@ spring.config.import[1]=optional:nacos:${spring.application.name}.yaml
 
 ### 为什么转回去时引号或注释变了？
 
-Properties 的值都是文本，无法记录原 YAML 使用的引号样式和完整类型。生成 YAML 时插件会按内容补充必要的引号。原始排版、注释和锚点写法不会保留，YAML 的 `null` 会转换成文本 `null`。
+Properties 的值都是文本，无法记录原 YAML 使用的引号样式和完整类型。生成 YAML 时插件会按内容补充必要的引号。转换前会展开 `<<: *defaults` 等合并键，显式设置的同名字段优先。原始排版、注释和锚点写法不会保留，YAML 字段中的 `null` 会转换成文本 `null`。
 
 ### 出现路径冲突或数组下标不连续怎么办？
 
@@ -112,8 +112,8 @@ Properties 的值都是文本，无法记录原 YAML 使用的引号样式和完
 <details>
 <summary><strong>支持的文件格式与大小限制</strong></summary>
 
-- Properties 支持等号、冒号或空白分隔键值，也支持反斜杠续行和 `\uXXXX` 转义。新文件使用 UTF-8。
-- 每份 YAML 文档的顶层须为非空映射。空集合、自定义标签、重复键或展开后重名的键会使转换停止。
+- Properties 支持等号、冒号或空白分隔键值，也支持反斜杠续行和 `\uXXXX` 转义。生成 YAML 时会转义 DEL 和 C1 控制字符。新文件使用 UTF-8。
+- 转换时跳过空文档、仅有注释的段落和顶层 null。如果所有段落都没有配置项，则停止转换。其余 YAML 文档的顶层须为非空映射。空集合、自定义标签、重复键或展开后重名的键会使转换停止。
 - 单个输入文件最多 1 MiB，输出最多 8 MiB，路径最多 64 层。数组下标范围为 `0` 到 `9999`。
 
 </details>

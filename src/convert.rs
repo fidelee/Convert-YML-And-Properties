@@ -1,6 +1,7 @@
 use crate::properties::{self, Entry};
 use serde::Deserialize;
 use std::collections::BTreeSet;
+use std::fmt::Write;
 use yaml_serde::{Deserializer, Mapping, Value};
 
 pub struct Options {
@@ -25,10 +26,14 @@ pub fn convert(input: &str, from_yaml: bool, opts: &Options) -> Result<String, S
     if from_yaml {
         let (yaml, marker) = crate::maven::prepare(input)?;
         for doc in Deserializer::from_str(&yaml) {
-            let value = Value::deserialize(doc).map_err(|e| format!("YAML 解析失败，{e}"))?;
+            let mut value = Value::deserialize(doc).map_err(|e| format!("YAML 解析失败，{e}"))?;
+            if value.is_null() {
+                continue;
+            }
             if !value.is_mapping() {
                 return Err("每份 YAML 文档的顶层都需要是键值映射".into());
             }
+            resolve_merges(&mut value, 0)?;
             if !out.is_empty() {
                 out.push_str("#---\n")
             }
@@ -46,14 +51,13 @@ pub fn convert(input: &str, from_yaml: bool, opts: &Options) -> Result<String, S
         let mut budget = MAX_NODES;
         properties::parse(input, |entry| match entry {
             Entry::Document => {
-                render(&root, 0, opts, &mut out)?;
+                render_document(&root, opts, &mut out)?;
                 root = Value::Mapping(Mapping::new());
-                out.push_str("---\n");
                 Ok(())
             }
             Entry::Pair(k, v) => insert(&mut root, &k, v, opts.indices, &mut budget),
         })?;
-        render(&root, 0, opts, &mut out)?;
+        render_document(&root, opts, &mut out)?;
     }
     if out.is_empty() {
         return Err("没有可以转换的配置项".into());
@@ -81,6 +85,33 @@ fn scalar(v: &Value, marker: Option<char>) -> Result<String, String> {
         Value::Null => Ok("null".into()),
         _ => Err("不支持复杂键或自定义 YAML 标签".into()),
     }
+}
+
+// Resolve merge sources first. A top-down merge can copy an unresolved
+// "<<" into its parent and give a later source priority over inherited keys.
+fn resolve_merges(value: &mut Value, depth: usize) -> Result<(), String> {
+    if depth > MAX_DEPTH {
+        return Err("配置层级超过 64 层".into());
+    }
+    match value {
+        Value::Mapping(map) => {
+            for child in map.values_mut() {
+                resolve_merges(child, depth + 1)?;
+            }
+            if map.contains_key("<<") {
+                value
+                    .apply_merge()
+                    .map_err(|e| format!("YAML 合并失败，{e}"))?;
+            }
+        }
+        Value::Sequence(items) => {
+            for child in items {
+                resolve_merges(child, depth + 1)?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
 }
 
 fn flatten(
@@ -264,14 +295,31 @@ fn yaml_text(s: &str, infer: bool) -> String {
         || s.chars()
             .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}' | '\u{feff}'))
     {
-        serde_json::to_string(s)
-            .unwrap()
-            .replace('\u{0085}', "\\u0085")
-            .replace('\u{2028}', "\\u2028")
-            .replace('\u{2029}', "\\u2029")
+        // JSON leaves DEL, C1 and Unicode line separators unescaped.
+        let quoted = serde_json::to_string(s).unwrap();
+        let mut escaped = String::with_capacity(quoted.len());
+        for ch in quoted.chars() {
+            match ch {
+                '\u{007F}'..='\u{009F}' | '\u{2028}' | '\u{2029}' => {
+                    write!(escaped, "\\u{:04X}", ch as u32).unwrap();
+                }
+                _ => escaped.push(ch),
+            }
+        }
+        escaped
     } else {
         s.into()
     }
+}
+
+fn render_document(root: &Value, opts: &Options, out: &mut String) -> Result<(), String> {
+    if matches!(root, Value::Mapping(map) if map.is_empty()) {
+        return Ok(());
+    }
+    if !out.is_empty() {
+        out.push_str("---\n");
+    }
+    render(root, 0, opts, out)
 }
 
 fn render(v: &Value, depth: usize, opts: &Options, out: &mut String) -> Result<(), String> {

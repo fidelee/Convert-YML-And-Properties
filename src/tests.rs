@@ -396,3 +396,61 @@ fn default_indent_matches_two_space_spring_documents_and_lists() {
     assert_eq!(output, expected);
     assert_eq!(to_properties(&output), props);
 }
+
+#[test]
+fn yaml_merge_inherits_defaults_and_preserves_explicit_overrides() {
+    let yaml = "defaults: &defaults {timeout: 30, retries: 3}\nservice:\n  <<: *defaults\n  timeout: 60\n  port: 8080\n";
+    let props = to_properties(yaml);
+    let mut lines: Vec<_> = props.lines().collect();
+    lines.sort_unstable();
+    assert_eq!(
+        lines,
+        [
+            "defaults.retries=3",
+            "defaults.timeout=30",
+            "service.port=8080",
+            "service.retries=3",
+            "service.timeout=60"
+        ]
+    );
+    assert!(convert("service: {<<: 42}", true, &defaults()).is_err());
+}
+
+#[test]
+fn yaml_skips_empty_documents_without_losing_nested_nulls() {
+    let input =
+        "---\n# start\n---\nserver: {port: 8080}\n---\n---\nnull\n---\nkey: null\n---\n# end\n";
+    assert_eq!(to_properties(input), "server.port=8080\n#---\nkey=null\n");
+    assert!(convert("---\n# empty\n---\n", true, &defaults()).is_err());
+    assert!(convert("ok: 1\n---\n- invalid", true, &defaults()).is_err());
+}
+
+#[test]
+fn properties_skips_empty_sections_and_only_separates_real_documents() {
+    let input = "#---\n# start\n!---\nserver.port=8080\n#---\n!---\n! empty\n#---\nserver.port=9090\n#---\n# end\n";
+    assert_eq!(
+        to_yaml(input),
+        "server:\n  port: 8080\n---\nserver:\n  port: 9090\n"
+    );
+    assert!(convert("#---\n! empty\n!---\n", false, &defaults()).is_err());
+}
+
+#[test]
+fn del_and_c1_controls_round_trip_through_parseable_yaml() {
+    for code in 0x7f..=0x9f {
+        let props = format!("k=a\\u{code:04X}b\n");
+        let yaml = to_yaml(&props);
+        let ch = char::from_u32(code).unwrap();
+        assert!(!yaml.contains(ch), "unescaped U+{code:04X}");
+        assert_eq!(parsed(&yaml)["k"], format!("a{ch}b"));
+        assert_eq!(to_properties(&yaml), props);
+    }
+}
+
+#[test]
+fn chained_merge_resolves_inherited_keys_before_sequence_precedence() {
+    let yaml = "base: &base {timeout: 30}\ndev: &dev {<<: *base, port: 8080}\nservice: {<<: [*dev, {timeout: 90}]}\n";
+    let props = to_properties(yaml);
+    assert!(props.lines().any(|s| s == "service.timeout=30"), "{props}");
+    assert!(!props.contains("<<"));
+}

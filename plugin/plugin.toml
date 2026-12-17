@@ -1,8 +1,8 @@
 id = "fidelee.convert-yml-and-properties"
 name = "Convert-YML-And-Properties"
-version = "1.0.2"
+version = "1.0.3"
 description = "在项目树、文件标签或编辑器中右键转换 YAML 与 Java Properties。支持 Maven 占位符、嵌套配置、数组和 Spring Boot 多文档。"
-change-notes = "1.0.2 将 Properties 转 YAML 的默认缩进改为每级 2 个空格，可在插件设置中切换为 4 个空格。"
+change-notes = "1.0.3 支持 YAML 合并键及显式覆盖，跳过多文档中的空段和纯注释段，修复 DEL 与 C1 控制字符的 YAML 转义。"
 authors = ["init_ly"]
 license = "Apache-2.0"
 categories = ["tools"]
